@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEST AUTO BANK - DELTA RSL</title>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <style>
+        :root { --main: #00f2ff; --bg: #0d0d16; --card: #161625; }
+        body { background: var(--bg); color: white; font-family: sans-serif; margin: 0; padding: 15px; }
+        .box { background: var(--card); padding: 20px; border-radius: 12px; border: 1px solid #333; margin-bottom: 15px; text-align: center; }
+        input { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #444; background: #000; color: #fff; box-sizing: border-box; outline: none; }
+        button { background: var(--main); color: #000; border: none; padding: 12px; border-radius: 8px; font-weight: bold; width: 100%; cursor: pointer; }
+        .tab-btn { background: #222; color: #888; padding: 10px; flex: 1; border-radius: 5px; margin: 0 5px; font-size: 12px; }
+        .tab-btn.active { background: var(--main); color: #000; }
+        .qr-img { width: 200px; height: 200px; background: white; padding: 5px; border-radius: 10px; margin-top: 10px; }
+        .hidden { display: none; }
+        .product { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #222; }
+    </style>
+</head>
+<body>
+    <h3 style="text-align: center; color: var(--main);">HỆ THỐNG SHOP TEST</h3>
+    <div style="display: flex; margin-bottom: 15px;">
+        <div id="t1" class="tab-btn active" onclick="showTab('auth')">TÀI KHOẢN</div>
+        <div id="t2" class="tab-btn" onclick="showTab('shop')">MUA KEY</div>
+        <div id="t3" class="tab-btn" onclick="showTab('bank')">NẠP TIỀN</div>
+    </div>
+l
+    <div id="tab-auth" class="box">
+        <div id="auth-form">
+            <input type="text" id="user" placeholder="Tên tài khoản...">
+            <input type="password" id="pass" placeholder="Mật khẩu...">
+            <button onclick="login()">ĐĂNG NHẬP / ĐĂNG KÝ</button>
+        </div>
+        <div id="user-info" class="hidden">
+            <p>Chào: <b id="u-name" style="color:var(--main)"></b></p>
+            <h2 style="color: #ffcc00;"><span id="u-balance">0</span> <small>VNĐ</small></h2>
+            <button style="background:#444; color:white;" onclick="location.reload()">ĐĂNG XUẤT</button>
+        </div>
+    </div>
+    <div id="tab-shop" class="box hidden">
+        <div class="product">
+            <span>Key Test 24h<br><small style="color:var(--main)">Giá: 1,000đ</small></span>
+            <button style="width:70px; padding:5px;" onclick="buy(1000, 'KEY-TEST-ABC-123')">MUA</button>
+        </div>
+        <div id="key-output" style="margin-top:15px; color:lime; font-weight:bold;"></div>
+    </div>
+    <div id="tab-bank" class="box hidden">
+        <p style="font-size:12px;">Nội dung nạp sẽ tự động điền theo tên bạn</p>
+        <img id="qr-code" class="qr
